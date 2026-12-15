@@ -10,30 +10,6 @@ body {
   padding: 0;
 }
 
-.is-hidden {
-  display: none !important;
-}
-
-#supabaseStatusBanner {
-  display: block;
-  padding: 12px 16px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-#supabaseStatusBanner.warning {
-  background-color: #fff4d6;
-  color: #6b4f00;
-  border-bottom: 1px solid #e8d18b;
-}
-
-#supabaseStatusBanner.error {
-  background-color: #ffe0e0;
-  color: #7a1212;
-  border-bottom: 1px solid #f3b0b0;
-}
-
 h1 {
   text-align: center;
   color: var(--theme-color);
@@ -67,7 +43,6 @@ p {
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 16px;
-  color: var(--text-color);
 }
 .button {
   display: block;
@@ -143,6 +118,7 @@ p {
   border: 1px solid #ccc;
   box-shadow: 0 2px 6px rgba(0,0,0,0.2);
   z-index: 1000;
+  display: none;
   color: #ffffff;
   top: 0;
   bottom: 0;
@@ -169,15 +145,12 @@ p {
 }
 
 .return-btn {
-  align-self: flex-start;
   width: 40px;
   height: 40px;
-  margin: 8px 0 0 8px;
   background: none;
   border: none;
   font-size: 24px;
   color: rgb(81, 86, 97);
-  cursor: pointer;
 }
 
 .change-password-section {
@@ -362,13 +335,6 @@ p {
 .menu.open {
   display: block;
 }
-
-.menu.card-menu-floating {
-  position: fixed;
-  right: auto;
-  z-index: 9999;
-}
-
 .menu button {
   display: block;
   width: 100%;
@@ -382,13 +348,13 @@ p {
   background: #eee;
 }
 
-.selectOrder-wrapper { 
+.selectOrder-wrapper {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   width: 100%;
   gap: 4px;
-  margin-bottom:20px; 
+  margin-bottom:20px;
 }
 select {
   -webkit-appearance: none;
@@ -416,3 +382,459 @@ select {
   pointer-events: none;
   color: var(--text-color);
 }
+
+/* ===== BiblioRadar Recommendation UI ===== */
+
+#result {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+.recommendation-section {
+  width: 100%;
+  margin: 25px 0;
+}
+
+.recommendation-section h2 {
+  margin: 25px 0 20px;
+}
+
+.recommendation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.recommendation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #d9dce5;
+  border-radius: 12px;
+  text-align: left;
+  color: var(--text-color);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+button.recommendation-card {
+  width: 100%;
+  cursor: pointer;
+}
+
+button.recommendation-card:hover {
+  border-color: var(--theme-color);
+  box-shadow: 0 3px 10px rgba(30, 56, 130, 0.12);
+}
+
+.recommendation-card.selected {
+  border: 2px solid var(--theme-color);
+}
+
+.recommendation-title {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: var(--theme-color);
+}
+
+.recommendation-info {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+}
+
+.recommendation-score {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #edf1fa;
+  color: var(--theme-color);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recommendation-status {
+  margin: 15px 0;
+  text-align: center;
+  color: #666;
+}
+
+@media (max-width: 600px) {
+  #result {
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .recommendation-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== End Recommendation UI ===== */
+
+
+/* ===== Similarity Control ===== */
+
+.similarity-control {
+  margin: 20px 0;
+  padding: 18px 20px;
+  background: #f5f7fc;
+  border: 1px solid #d9dce5;
+  border-radius: 12px;
+}
+
+.similarity-control label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: var(--theme-color);
+}
+
+.similarity-value {
+  font-size: 20px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.similarity-slider {
+  display: block;
+  width: 100%;
+  margin: 12px 0 18px;
+  accent-color: var(--theme-color);
+  cursor: pointer;
+}
+
+.similarity-search-button {
+  display: block;
+  margin: 0 auto;
+  padding: 11px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--theme-color);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.similarity-search-button:hover {
+  opacity: 0.85;
+}
+
+.similarity-search-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* ===== End Similarity Control ===== */
+
+
+/* ===== Landing Page ===== */
+
+#landingPage {
+  display: none;
+  color: var(--text-color);
+  background: #fff;
+  min-height: 100vh;
+}
+
+.landing-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.landing-logo {
+  color: var(--theme-color);
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.landing-header .button {
+  margin: 0;
+  padding: 9px 25px;
+}
+
+.landing-hero {
+  background: #f5f7fc;
+  padding: 90px 25px;
+  text-align: center;
+}
+
+.landing-hero-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.landing-eyebrow {
+  color: var(--theme-color);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.landing-hero h1 {
+  color: var(--theme-color);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+
+.landing-description {
+  color: #555;
+  line-height: 2;
+  font-size: 16px;
+  margin: 0 auto 32px;
+}
+
+.landing-hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.landing-hero-buttons .button {
+  margin: 0;
+  padding: 13px 25px;
+}
+
+.landing-features,
+.landing-guide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 75px 30px;
+}
+
+#landingPage h2 {
+  color: var(--theme-color);
+  font-size: 30px;
+  margin: 0 0 14px;
+}
+
+.landing-section-description {
+  color: #666;
+  margin: 0 0 38px;
+  line-height: 1.8;
+}
+
+.landing-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.landing-feature-card {
+  padding: 30px 24px;
+  background: #fff;
+  border: 1px solid #e1e5ed;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.landing-feature-icon {
+  color: var(--theme-color);
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.landing-feature-card h3,
+.landing-guide-step h3 {
+  color: var(--theme-color);
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+
+.landing-feature-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.landing-guide {
+  max-width: 1000px;
+  border-top: 1px solid #e8eaf0;
+}
+
+.landing-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.landing-guide-step {
+  display: grid;
+  grid-template-columns: 65px 1fr 280px;
+  gap: 24px;
+  align-items: center;
+  padding: 25px;
+  border: 1px solid #e1e5ed;
+  border-radius: 12px;
+}
+
+.landing-guide-number {
+  color: var(--theme-color);
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.landing-guide-text p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: left;
+  margin: 0;
+}
+
+.landing-guide-image {
+  min-height: 150px;
+  background: #f1f3f8;
+  border: 1px dashed #c6ccda;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #8a91a1;
+  font-size: 14px;
+}
+
+.landing-guide-image i {
+  font-size: 28px;
+}
+
+.landing-bottom {
+  background: #f5f7fc;
+  padding: 65px 25px;
+  text-align: center;
+}
+
+.landing-bottom p {
+  color: #666;
+  line-height: 1.8;
+  margin: 18px 0 25px;
+}
+
+.landing-bottom .button {
+  margin: 0;
+  padding: 13px 30px;
+}
+
+.landing-footer {
+  padding: 18px;
+  border-top: 1px solid #e8eaf0;
+}
+
+.landing-footer p {
+  color: #888;
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 750px) {
+  .landing-header {
+    padding: 18px 20px;
+  }
+
+  .landing-hero {
+    padding: 65px 20px;
+  }
+
+  .landing-description br {
+    display: none;
+  }
+
+  .landing-features,
+  .landing-guide {
+    padding: 55px 20px;
+  }
+
+  .landing-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-guide-step {
+    grid-template-columns: 45px 1fr;
+    gap: 15px;
+  }
+
+  .landing-guide-image {
+    grid-column: 1 / -1;
+    min-height: 180px;
+  }
+
+  #landingPage h2 {
+    font-size: 25px;
+  }
+}
+
+/* ===== End Landing Page ===== */
+
+
+/* ===== Landing Page Button Fix ===== */
+
+#landingPage .button {
+  width: auto;
+  min-width: 125px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+#landingPage .landing-hero-buttons .button {
+  min-width: 160px;
+  padding: 13px 28px;
+}
+
+#landingPage .landing-header .button {
+  min-width: 110px;
+  padding: 9px 25px;
+}
+
+#landingPage .landing-bottom .button {
+  min-width: 200px;
+  padding: 13px 30px;
+}
+
+/* ===== End Landing Page Button Fix ===== */
+
+
+
+/* 使い方ガイドのスクリーンショット */
+.landing-guide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+
+/* ===== Landing Hero Text Adjustment ===== */
+.landing-hero-content {
+  max-width: 1400px;
+}
+
+.landing-description {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .landing-description {
+    white-space: normal;
+  }
+}
+/* ===== End Landing Hero Text Adjustment ===== */

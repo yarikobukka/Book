@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblio Radar</title>
   <script src="app-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.3/dist/umd/supabase.min.js"></script>
@@ -9,7 +10,141 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-  <div id="supabaseStatusBanner" class="is-hidden"></div>
+  <div id="supabaseStatusBanner" style="display:none;"></div>
+  <!-- ランディングページ -->
+  <div id="landingPage">
+
+    <header class="landing-header">
+      <div class="landing-logo">
+        Biblio Radar
+        <span class="landing-logo-tagline">～あなたに本当にピッタリな本を推薦します～</span>
+      </div>
+      <button type="button" id="landingLoginBtn" class="button">
+        ログイン
+      </button>
+    </header>
+
+    <main>
+      <!-- メインビジュアル -->
+      <section class="landing-hero">
+        <div class="landing-hero-content">
+          <h1>Biblio Radarで新たな読書体験</h1>
+          <p class="landing-description">
+            自分の好きな本からまだ見ぬ出会いを生み出せる。<br>
+            Biblio Radarは本の内容からその本を読んでる人に本当におすすめできる本を、入力された本の内容から導き出すシステムです。
+          </p>
+          <div class="landing-hero-buttons">
+            <button type="button" id="landingSignupBtn" class="button">
+              はじめて利用する方はこちら
+            </button>
+            <button type="button" id="landingHeroLoginBtn" class="button">
+              ログイン
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特徴紹介 -->
+      <section class="landing-features">
+        <h2>BiblioRadarでできること</h2>
+        <p class="landing-section-description">
+          本を探すところから、新しい一冊に出会うところまで。
+        </p>
+
+        <div class="landing-feature-grid">
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3>本を検索する</h3>
+            <p>
+              あなたのお好みの本を入力してください
+            </p>
+          </article>
+
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>似た本を見つける</h3>
+            <p>
+              選んだ本の内容をもとに、雰囲気やテーマの近い本を推薦します。
+            </p>
+          </article>
+
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <h3>推薦条件を調整する</h3>
+            <p>
+              どのくらい似ているかを調整してあなたにぴったりの本を探せます
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 使い方ガイド -->
+      <section class="landing-guide">
+        <h2>使い方ガイド</h2>
+        <p class="landing-section-description">
+          かんたんな操作で、新しい本を探してみましょう。
+        </p>
+
+        <div class="landing-guide-list">
+          <article class="landing-guide-step">
+            <div class="landing-guide-number">01</div>
+            <div class="landing-guide-text">
+              <h3>気になる本を検索する</h3>
+              <p>タイトルなどを入力して、検索結果から目的の本を選びます。</p>
+            </div>
+            <div class="landing-guide-image" id="guideImage1">
+              <img src="images/guide-search.webp" alt="書籍の検索結果画面">
+            </div>
+          </article>
+
+          <article class="landing-guide-step">
+            <div class="landing-guide-number">02</div>
+            <div class="landing-guide-text">
+              <h3>似た本を探す</h3>
+              <p>選んだ本の内容をもとに、類似した書籍を検索します。</p>
+            </div>
+            <div class="landing-guide-image" id="guideImage2">
+              <img src="images/guide-recommend.webp" alt="類似書籍の推薦結果画面">
+            </div>
+          </article>
+
+          <article class="landing-guide-step">
+            <div class="landing-guide-number">03</div>
+            <div class="landing-guide-text">
+              <h3>類似度を調整する</h3>
+              <p>推薦結果を見ながら条件を調整し、自分好みの本を探します。</p>
+            </div>
+            <div class="landing-guide-image" id="guideImage3">
+              <img src="images/guide-slider.webp" alt="類似度を調整する画面">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ページ下部の案内 -->
+      <section class="landing-bottom">
+        <h2>Biblio Radarでまだ見ぬ本との出会いを</h2>
+        <button type="button" id="landingBottomSignupBtn" class="button">
+          BiblioRadarを利用する
+        </button>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <p>ご意見・お問い合わせ：
+        <a href="mailto:yarikobiblioradar@ymail.ne.jp">yarikobiblioradar@ymail.ne.jp</a>
+      </p>
+      <p>&copy; BiblioRadar</p>
+    </footer>
+
+  </div>
+
   <!-- ログイン・新規登録用画面-->
 
   <div id="loginScreen">
@@ -40,9 +175,9 @@
 
   <!-- メニューボタン-->
 
-  <div id="mainContent" class="is-hidden">
+  <div id="mainContent" style="display:none;">
     <button id="homeMenuBtn" class="home-menu-btn">≡</button>
-    <div id="homeMenu" class="home-menu is-hidden">
+    <div id="homeMenu" class="home-menu" style="display:none;">
       <button id="logoutBtn" class="menu-item">ログアウト</button>
       <button id="changePasswordBtn" class="menu-item">パスワード変更</button>
       <button id="appearanceBtn" class="menu-item">表示設定</button>
@@ -92,13 +227,13 @@
       </div>
 
       <ul id="bookList"></ul>
-      <p id="noResult" class="is-hidden">該当する書籍が見つかりません</p>
+      <p id="noResult" style="display:none;">該当する書籍が見つかりません</p>
 
     </div>
   </div>
 
   <!-- パスワード変更セクション -->
-  <div id="changePasswordSection" class="change-password-section is-hidden">
+  <div id="changePasswordSection" class="change-password-section" style="display:none;">
     <button class="return-btn"><i class="fa-solid fa-angle-left"></i></button>
     <h1>パスワード変更</h1>
     <p>パスワードは８文字以上にしてください。</p>
@@ -114,7 +249,7 @@
         </td></tr>
         <tr><td>
           <div class="password-container">
-            <input type="password" id="newPassword" placeholder="新しいパスワード" class="input" required minlength="8">
+            <input type="password" id="newPassword" placeholder="新しいパスワード（8文字以上）" class="input" required minlength="8">
             <button type="button" id="newpasswordview" class="password-toggle-btn">
               <i class="fa-solid fa-eye-slash"></i>
             </button>
@@ -127,7 +262,7 @@
   </div>
 
   <!-- 表示設定セクション -->
-  <div id="appearanceSection" class="appearance-section is-hidden">
+  <div id="appearanceSection" class="appearance-section" style="display:none;">
     <button class="return-btn"><i class="fa-solid fa-angle-left"></i></button>
     <h1>表示設定</h1>
     <h2>カラー設定</h2>
@@ -163,11 +298,12 @@
 
     let currentSort = "new";
 
-    let uiState = "login"; // "login" | "auth"
+    let uiState = "landing"; // "landing" | "login" | "auth"
     let currentUser = null;
     const BOOKS_TABLE = "books";
     const SETTINGS_TABLE_CANDIDATES = ["Settings", "settings"];
     const SECTION_IDS = [
+      "landingPage",
       "loginScreen",
       "mainContent",
       "changePasswordSection",
@@ -215,8 +351,16 @@
       if (!banner) return;
 
       banner.textContent = message;
-      banner.classList.remove("is-hidden", "warning", "error");
-      banner.classList.add(tone === "error" ? "error" : "warning");
+      banner.style.display = "block";
+      banner.style.padding = "12px 16px";
+      banner.style.textAlign = "center";
+      banner.style.fontSize = "14px";
+      banner.style.fontWeight = "600";
+      banner.style.backgroundColor = tone === "error" ? "#ffe0e0" : "#fff4d6";
+      banner.style.color = tone === "error" ? "#7a1212" : "#6b4f00";
+      banner.style.borderBottom = tone === "error"
+        ? "1px solid #f3b0b0"
+        : "1px solid #e8d18b";
     }
 
     function initializeSupabaseKeyStatus() {
@@ -296,9 +440,10 @@
       return /^#([0-9A-Fa-f]{6})$/.test(hex);
     }
 
-    function setElementVisible(element, isVisible) {
-      if (!element) return;
-      element.classList.toggle("is-hidden", !isVisible);
+    function updateTextColorElements(color) {
+      document.querySelectorAll("p, label, .input, .menu-item, select").forEach(el => {
+        el.style.color = color;
+      });
     }
 
     function applyAppearanceSettings({ themeColor, cardColor, textColor }) {
@@ -315,6 +460,7 @@
       if (textColor) {
         document.body.style.setProperty("--text-color", textColor);
         localStorage.setItem("textColor", textColor);
+        updateTextColorElements(textColor);
       }
     }
 
@@ -358,29 +504,32 @@
         : '<i class="fa-solid fa-eye-slash"></i>';
     }
 
-    function hidePasswordInput(inputId, buttonId) {
-      const passwordInput = document.getElementById(inputId);
-      const toggleButton = document.getElementById(buttonId);
-
-      if (!passwordInput || !toggleButton) return;
-
-      passwordInput.type = "password";
-      toggleButton.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
-    }
-
-    function resetChangePasswordVisibility() {
-      hidePasswordInput("oldPassword", "oldpasswordview");
-      hidePasswordInput("newPassword", "newpasswordview");
-    }
-
-    function resetLoginForm() {
-      const loginForm = document.getElementById("loginForm");
-      if (loginForm) loginForm.reset();
-      hidePasswordInput("loginPassword", "loginpasswordview");
-    }
-
     // ===== ユーザー情報と Settings のDB操作 =====
     // ログイン中ユーザーの取得と Settings テーブルの読み書き
+    // FastAPIへ送る認証ヘッダーを取得
+    async function getApiAuthHeaders() {
+      if (!ensureSupabaseConfigured()) {
+        throw new Error("ログインしてください。");
+      }
+
+      const { data, error } = await client.auth.getSession();
+
+      if (error) {
+        throw error;
+      }
+
+      const accessToken = data?.session?.access_token;
+
+      if (!accessToken) {
+        throw new Error("ログインしてください。");
+      }
+
+      return {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${accessToken}`
+      };
+    }
+
     async function getActiveUser() {
       if (!ensureSupabaseConfigured()) {
         return null;
@@ -465,26 +614,32 @@
     // ===== 画面表示の切り替え =====
     // ログイン状態に応じて表示する画面を切り替える
     function updateUI() {
+      const landingPage = document.getElementById("landingPage");
       const loginScreen = document.getElementById("loginScreen");
       const mainContent = document.getElementById("mainContent");
       const logoutBtn = document.getElementById("logoutBtn");
 
-      if (!loginScreen || !mainContent || !logoutBtn ) {
+      if (!landingPage || !loginScreen || !mainContent || !logoutBtn) {
         console.error("UI要素が見つかりません");
         return;
       }
 
-      setElementVisible(loginScreen, false);
-      setElementVisible(mainContent, false);
-      setElementVisible(logoutBtn, false);
+      landingPage.style.display = "none";
+      loginScreen.style.display = "none";
+      mainContent.style.display = "none";
+      logoutBtn.style.display = "none";
+
+      if (uiState === "landing") {
+        landingPage.style.display = "block";
+      }
 
       if (uiState === "login") {
-        setElementVisible(loginScreen, true);
+        loginScreen.style.display = "block";
       }
 
       if (uiState === "auth") {
-        setElementVisible(mainContent, true);
-        setElementVisible(logoutBtn, true);
+        mainContent.style.display = "block";
+        logoutBtn.style.display = "block";
       }
     }
 
@@ -582,7 +737,7 @@
 
       bindColorInput(themeColorInput, "--theme-color", "themeColor");
       bindColorInput(cardColorInput, "--card-color", "cardColor");
-      bindColorInput(textColorInput, "--text-color", "textColor");
+      bindColorInput(textColorInput, "--text-color", "textColor", updateTextColorElements);
 
       if (saveAppearanceBtn) {
         saveAppearanceBtn.addEventListener("click", async () => {
@@ -697,7 +852,6 @@
             // 他のメニューを閉じる
             document.querySelectorAll(".menu.open").forEach(m => {
             m.classList.remove("open");
-            m.classList.remove("card-menu-floating");
             const parentCard = m.closest(".card");
             if (parentCard) parentCard.appendChild(m);
             });
@@ -705,7 +859,6 @@
             // すでに開いていたら閉じる
             if (menu.classList.contains("open")) {
               menu.classList.remove("open");
-              menu.classList.remove("card-menu-floating");
               li.appendChild(menu);
               return;
             }
@@ -713,16 +866,16 @@
             // メニューをbody直下に移動して表示
             document.body.appendChild(menu);
             const rect = menuBtn.getBoundingClientRect();
+            menu.style.position = "fixed";
             menu.style.top = `${rect.bottom + 4}px`;
             menu.style.left = `${rect.right - 80}px`; // 横位置調整
-            menu.classList.add("card-menu-floating");
+            menu.style.zIndex = 9999;
             menu.classList.add("open");
 
             // 外側クリックで閉じる
             const closeMenu = (event) => {
               if (!menu.contains(event.target) && event.target !== menuBtn) {
                 menu.classList.remove("open");
-                menu.classList.remove("card-menu-floating");
                 li.appendChild(menu);
                 document.removeEventListener("click", closeMenu);
               }
@@ -736,16 +889,14 @@
           e.stopPropagation();
             editBook(book);
             menu.classList.remove("open");
-            menu.classList.remove("card-menu-floating");
             li.appendChild(menu);
           };
 
           // 削除ボタン
           li.querySelector(".delete-btn").onclick = (e) => {
-          e.stopPropagation();  
+          e.stopPropagation();
             deleteBook(book.id);
             menu.classList.remove("open");
-            menu.classList.remove("card-menu-floating");
             li.appendChild(menu);
           };
         };
@@ -788,7 +939,7 @@
         .select("*")
         .eq("title", title)
         .eq("author", author);
-      
+
       if (existError) {
         alert("確認エラー: " + existError.message);
         return;
@@ -820,7 +971,7 @@
           title,
           yomigana,
           author,
-          user_id: currentUser.id 
+          user_id: currentUser.id
         };
 
         const { error } = await client
@@ -837,38 +988,8 @@
       }
 
 
-      if (savedSuccessfully && title && author) {
-        document.querySelector("#result").textContent = "推薦中...";
-        const data = await fetchRecommendations(title, author);
-
-        if (data && data.books) {
-          const container = document.querySelector("#result");
-          container.innerHTML = "";
-
-          const heading = document.createElement("h2");
-          heading.textContent = "おすすめの本";
-          container.appendChild(heading);
-
-          const table = document.createElement("table");
-          table.className = "recommendTable";
-
-          const tbody = document.createElement("tbody");
-          Object.entries(data.books).forEach(([keyword, book]) => {
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td>${keyword}</td>
-              <td>${book.title}</td>
-              <td>${book.author}</td>
-            `;
-            tbody.appendChild(tr);
-          });
-        
-          table.appendChild(tbody);
-          container.appendChild(table);
-
-        } else {
-          document.querySelector("#result").textContent = "関連書籍は見つかりませんでした。";
-        }
+      if (savedSuccessfully && title) {
+        await searchTitleAndRender(title);
       }
 
       // 後始末
@@ -889,8 +1010,8 @@
       const noResult = document.getElementById("noResult");
 
       if (word === "") {
-        cards.forEach(card => setElementVisible(card, true));
-        setElementVisible(noResult, false);
+        cards.forEach(card => card.style.display = "");
+        noResult.style.display = "none";
         return;
       }
 
@@ -912,12 +1033,12 @@
           // OR検索（部分一致）
           isMatch = terms.some(t => text.includes(t));
         }
-    
-        setElementVisible(card, isMatch);
+
+        card.style.display = isMatch ? "" : "none";
         if (isMatch) hitCount++;
       });
 
-      setElementVisible(noResult, hitCount === 0);
+      noResult.style.display = hitCount === 0 ? "block" : "none";
     }
 
     document.getElementById("searchBox").addEventListener("keypress", (e) => {
@@ -1046,7 +1167,6 @@
         message.textContent = "ログイン成功！";
         uiState = "auth";
         currentUser = data.user;
-        resetLoginForm();
         updateUI();
         loadBooks();
       }
@@ -1093,13 +1213,13 @@
     //　メニュー開閉（ホームメニュー）
     homeMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      homeMenu.classList.toggle("is-hidden");
+      homeMenu.style.display = homeMenu.style.display === "none" ? "block" : "none";
     });
 
     // ホームメニュー外クリックで閉じる
     document.addEventListener("click", (e) => {
       if (!homeMenu.contains(e.target) && e.target !== homeMenuBtn) {
-        setElementVisible(homeMenu, false);
+        homeMenu.style.display = "none";
       }
     });
 
@@ -1120,8 +1240,7 @@
       }
 
       currentUser = null;
-      uiState = "login";
-      resetLoginForm();
+      uiState = "landing";
       updateUI();
     });
 
@@ -1129,15 +1248,11 @@
     // 画面遷移とパスワード変更処理
     // 画面切り替え用関数
     function showSection(sectionId) {
-      if (sectionId === "changePasswordSection") {
-        resetChangePasswordVisibility();
-      }
-
       SECTION_IDS.forEach(id => {
-        setElementVisible(document.getElementById(id), false);
+        document.getElementById(id).style.display = "none";
       });
 
-      setElementVisible(document.getElementById(sectionId), true);
+      document.getElementById(sectionId).style.display = "block";
     }
 
     // パスワード変更ボタンで遷移
@@ -1210,6 +1325,25 @@
       });
     });
 
+    // ランディングページからログイン画面へ移動
+    function openLoginScreen() {
+      uiState = "login";
+      updateUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("landingLoginBtn").addEventListener("click", openLoginScreen);
+    document.getElementById("landingHeroLoginBtn").addEventListener("click", openLoginScreen);
+
+    // 新規登録ボタンは既存のログイン・新規登録画面へ移動
+    function openSignupScreen() {
+      openLoginScreen();
+      document.getElementById("loginEmail").focus();
+    }
+
+    document.getElementById("landingSignupBtn").addEventListener("click", openSignupScreen);
+    document.getElementById("landingBottomSignupBtn").addEventListener("click", openSignupScreen);
+
     // 起動時にセッション復元と初期表示を行う
     // ===== 起動時の初期化 =====
     async function initializeApp() {
@@ -1228,7 +1362,7 @@
         uiState = "auth";
       } else {
         currentUser = null;
-        uiState = "login";
+        uiState = "landing";
       }
 
       updateUI();
@@ -1237,34 +1371,259 @@
         await loadBooks();
       }
     }
-
     document.addEventListener("DOMContentLoaded", initializeApp);
 
-    // ===== 推薦API呼び出し =====
-    // 外部の推薦APIを呼び出しておすすめ本を取得する
-    // 推薦API呼び出し
-    async function fetchRecommendations(title, author) {
+
+
+    // ===== BiblioRadar 推薦API =====
+
+    // タイトルから候補書籍を検索して表示
+    async function searchTitleAndRender(title) {
+      const container = document.querySelector("#result");
+      container.replaceChildren();
+
+      const section = document.createElement("section");
+      section.className = "recommendation-section";
+
+      const heading = document.createElement("h2");
+      heading.textContent = "該当する本を選択してください";
+      section.appendChild(heading);
+
+      const status = document.createElement("p");
+      status.className = "recommendation-status";
+      status.textContent = "タイトルを検索しています...";
+      section.appendChild(status);
+
+      container.appendChild(section);
+
       try {
-        // const response = await fetch("https://backend-5x35.onrender.com/api/books", {
-        //   method: "POST",
-        //   headers: { "Content-Type": "application/json" },
-        //   body: JSON.stringify({ title, author })
-        // });
-        throw new Error("推薦APIのURLがコメントアウトされています");
+        const response = await fetch("/api/search-title", {
+          method: "POST",
+          headers: await getApiAuthHeaders(),
+          body: JSON.stringify({ title, limit: 10 })
+        });
 
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.error || "APIエラー");
+          throw new Error(data.detail || "タイトル検索に失敗しました。");
         }
 
-        console.log("推薦結果:", data);
-        return data;
+        const candidates = data.candidates || [];
+
+        if (candidates.length === 0) {
+          status.textContent = "該当する書籍が見つかりませんでした。";
+        } else {
+          status.textContent = "検索結果から該当する本を選んでください。";
+
+          const list = document.createElement("div");
+          list.className = "recommendation-list";
+
+          candidates.forEach(item => {
+            const card = createBookCard(item.book, item.score, true);
+
+            card.addEventListener("click", () => {
+              recommendBook(item.id);
+            });
+
+            list.appendChild(card);
+          });
+
+          section.appendChild(list);
+        }
+
+        // 入力した書籍が候補にない場合の選択肢
+        const missingBookButton = document.createElement("button");
+        missingBookButton.type = "button";
+        missingBookButton.className = "button";
+        missingBookButton.textContent = "この中に入力した書籍はない";
+
+        missingBookButton.addEventListener("click", () => {
+          section.replaceChildren();
+
+          const message = document.createElement("p");
+          message.className = "recommendation-status";
+          message.textContent =
+            "この書籍は登録されていません。以下のメールアドレスまでご要望をお願いします。";
+
+          const email = document.createElement("a");
+          email.href = "mailto:yarikobiblioradar@ymail.ne.jp";
+          email.textContent = "yarikobiblioradar@ymail.ne.jp";
+
+          const contact = document.createElement("p");
+          contact.className = "recommendation-status";
+          contact.appendChild(email);
+
+          section.append(message, contact);
+        });
+
+        section.appendChild(missingBookButton);
+
       } catch (error) {
-        console.error("通信エラー:", error);
-        return null;
+        console.error("タイトル検索エラー:", error);
+        status.textContent = error.message;
       }
     }
+
+
+    // 選択された書籍の概要から類似書籍を検索
+    async function recommendBook(bookId, maxSimilarity = 0.90) {
+      const container = document.querySelector("#result");
+      container.replaceChildren();
+
+      const section = document.createElement("section");
+      section.className = "recommendation-section";
+
+      const heading = document.createElement("h2");
+      heading.textContent = "おすすめの本";
+      section.appendChild(heading);
+
+      // 類似度の上限を調整するコントロール
+      const control = document.createElement("div");
+      control.className = "similarity-control";
+
+      const label = document.createElement("label");
+      label.textContent = "類似度の上限：";
+
+      const value = document.createElement("span");
+      value.className = "similarity-value";
+      value.textContent = `${Math.round(maxSimilarity * 100)}%`;
+      label.appendChild(value);
+
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.className = "similarity-slider";
+      slider.min = "0.70";
+      slider.max = "1.00";
+      slider.step = "0.01";
+      slider.value = maxSimilarity;
+
+      slider.addEventListener("input", () => {
+        value.textContent = `${Math.round(Number(slider.value) * 100)}%`;
+      });
+
+      const searchButton = document.createElement("button");
+      searchButton.type = "button";
+      searchButton.className = "similarity-search-button";
+      searchButton.textContent = "この条件で再検索";
+
+      searchButton.addEventListener("click", () => {
+        recommendBook(bookId, Number(slider.value));
+      });
+
+      control.appendChild(label);
+      control.appendChild(slider);
+      control.appendChild(searchButton);
+      section.appendChild(control);
+
+      const status = document.createElement("p");
+      status.className = "recommendation-status";
+      status.textContent = "似ている本を検索しています...";
+      section.appendChild(status);
+
+      container.appendChild(section);
+
+      try {
+        const response = await fetch("/api/recommend", {
+          method: "POST",
+          headers: await getApiAuthHeaders(),
+          body: JSON.stringify({
+            book_id: bookId,
+            limit: 10,
+            max_similarity: maxSimilarity
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.detail || "推薦検索に失敗しました。");
+        }
+
+        const selectedTitle = document.createElement("p");
+        selectedTitle.className = "recommendation-status";
+        selectedTitle.textContent =
+          "選択した本：" + (data.identified_book?.title || "不明");
+
+        section.appendChild(selectedTitle);
+
+        const books = data.books || [];
+
+        if (books.length === 0) {
+          status.textContent = "この条件では関連する書籍が見つかりませんでした。";
+          return;
+        }
+
+        status.textContent = `${books.length}冊のおすすめを見つけました。`;
+
+        const list = document.createElement("div");
+        list.className = "recommendation-list";
+
+        books.forEach(item => {
+          const card = createBookCard(item.book, item.score, false);
+          list.appendChild(card);
+        });
+
+        section.appendChild(list);
+
+      } catch (error) {
+        console.error("推薦検索エラー:", error);
+        status.textContent = error.message;
+      }
+    }
+
+
+    // 書籍カードを生成
+    function createBookCard(book, score, selectable = false) {
+      const card = document.createElement(selectable ? "button" : "article");
+
+      if (selectable) {
+        card.type = "button";
+      }
+
+      card.className = "recommendation-card";
+
+      const title = document.createElement("div");
+      title.className = "recommendation-title";
+      title.textContent = book.title || "タイトル不明";
+      card.appendChild(title);
+
+      const authors = Array.isArray(book.authors)
+        ? book.authors.join("、")
+        : (book.authors || "");
+
+      if (authors) {
+        const author = document.createElement("div");
+        author.className = "recommendation-info";
+        author.textContent = "著者：" + authors;
+        card.appendChild(author);
+      }
+
+      if (book.publisher) {
+        const publisher = document.createElement("div");
+        publisher.className = "recommendation-info";
+        publisher.textContent = "出版社：" + book.publisher;
+        card.appendChild(publisher);
+      }
+
+      if (Number.isFinite(score)) {
+        const scoreElement = document.createElement("div");
+        scoreElement.className = "recommendation-score";
+        scoreElement.textContent =
+          "類似度 " + (score * 100).toFixed(1) + "%";
+        card.appendChild(scoreElement);
+      }
+
+      if (selectable) {
+        const guide = document.createElement("div");
+        guide.className = "recommendation-info";
+        guide.textContent = "この本を選択";
+        card.appendChild(guide);
+      }
+
+      return card;
+    }
+
   </script>
 </body>
 </html>
